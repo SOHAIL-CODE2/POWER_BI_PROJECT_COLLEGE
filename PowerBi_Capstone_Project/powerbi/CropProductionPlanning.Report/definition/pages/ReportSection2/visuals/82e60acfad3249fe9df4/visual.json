@@ -1,0 +1,347 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "82e60acfad3249fe9df4",
+  "position": {
+    "x": 20,
+    "y": 455,
+    "z": 11000,
+    "height": 250,
+    "width": 1240,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_crops"
+                    }
+                  },
+                  "Property": "Crop_Name"
+                }
+              },
+              "queryRef": "dim_crops.Crop_Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_crops"
+                    }
+                  },
+                  "Property": "Category"
+                }
+              },
+              "queryRef": "dim_crops.Category"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_regions"
+                    }
+                  },
+                  "Property": "Region_Name"
+                }
+              },
+              "queryRef": "dim_regions.Region_Name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_crop_production"
+                    }
+                  },
+                  "Property": "Total Actual Area (Ha)"
+                }
+              },
+              "queryRef": "fact_crop_production.Total Actual Area (Ha)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_crop_production"
+                    }
+                  },
+                  "Property": "Avg Actual Yield (Ton/Ha)"
+                }
+              },
+              "queryRef": "fact_crop_production.Avg Actual Yield (Ton/Ha)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_crop_production"
+                    }
+                  },
+                  "Property": "Total Input Cost ($)"
+                }
+              },
+              "queryRef": "fact_crop_production.Total Input Cost ($)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_crop_production"
+                    }
+                  },
+                  "Property": "Total Revenue ($)"
+                }
+              },
+              "queryRef": "fact_crop_production.Total Revenue ($)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_crop_production"
+                    }
+                  },
+                  "Property": "Net Profit ($)"
+                }
+              },
+              "queryRef": "fact_crop_production.Net Profit ($)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_crop_production"
+                    }
+                  },
+                  "Property": "ROI %"
+                }
+              },
+              "queryRef": "fact_crop_production.ROI %"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Crop & Region Financial Breakdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D9E2EC'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "874af86ac85d844738d2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_crops"
+              }
+            },
+            "Property": "Crop_Name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "549e28b2dd698b0658dc",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_crops"
+              }
+            },
+            "Property": "Category"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "793ea248395c979c7742",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_regions"
+              }
+            },
+            "Property": "Region_Name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ed48bf89ddd2594ad6b4",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_crop_production"
+              }
+            },
+            "Property": "Total Actual Area (Ha)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7a7ff79cece1d81fd461",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_crop_production"
+              }
+            },
+            "Property": "Avg Actual Yield (Ton/Ha)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "562ab85e04bde4adb9da",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_crop_production"
+              }
+            },
+            "Property": "Total Input Cost ($)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ac5111691bc609bb487b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_crop_production"
+              }
+            },
+            "Property": "Total Revenue ($)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b4e565f54a3c7329c137",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_crop_production"
+              }
+            },
+            "Property": "Net Profit ($)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "811e3a22b969e7c03be8",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_crop_production"
+              }
+            },
+            "Property": "ROI %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

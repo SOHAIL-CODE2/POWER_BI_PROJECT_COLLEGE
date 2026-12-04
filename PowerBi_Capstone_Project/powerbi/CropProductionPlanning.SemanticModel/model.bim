@@ -1,0 +1,518 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"dim_crops\",\"dim_regions\",\"dim_seasons\",\"fact_crop_production\"]"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "relationships": [
+      {
+        "name": "44623b10-2c30-44b4-ad9a-0770db18bdbb",
+        "fromColumn": "Crop_ID",
+        "fromTable": "fact_crop_production",
+        "toColumn": "Crop_ID",
+        "toTable": "dim_crops"
+      },
+      {
+        "name": "8f7bcfcb-ba95-4a7a-bd79-a98fd73cd108",
+        "fromColumn": "Region_ID",
+        "fromTable": "fact_crop_production",
+        "toColumn": "Region_ID",
+        "toTable": "dim_regions"
+      },
+      {
+        "name": "de28c468-3751-4cd9-820d-3a72fddb4112",
+        "fromColumn": "Season_ID",
+        "fromTable": "fact_crop_production",
+        "toColumn": "Season_ID",
+        "toTable": "dim_seasons"
+      }
+    ],
+    "sourceQueryCulture": "en-IN",
+    "tables": [
+      {
+        "name": "dim_crops",
+        "columns": [
+          {
+            "name": "Crop_ID",
+            "dataType": "string",
+            "lineageTag": "e9b0bef2-7c5f-4be5-93d0-86d50a64d445",
+            "sourceColumn": "Crop_ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Crop_Name",
+            "dataType": "string",
+            "lineageTag": "4a7d5c75-d133-46f0-94a0-01b5a8635559",
+            "sourceColumn": "Crop_Name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "lineageTag": "7da18e4f-c283-4287-9f70-2a615156207f",
+            "sourceColumn": "Category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Growth_Duration_Days",
+            "dataType": "int64",
+            "lineageTag": "9b361f97-951c-4cfb-9ed3-28331e8a2c0b",
+            "sourceColumn": "Growth_Duration_Days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Water_Requirement_mm",
+            "dataType": "int64",
+            "lineageTag": "c94743c6-e92e-4785-93c2-fbb91f485c08",
+            "sourceColumn": "Water_Requirement_mm",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Optimal_Temp_C",
+            "dataType": "double",
+            "lineageTag": "ab7b4081-5242-4cb3-bf87-81ee8f255f10",
+            "sourceColumn": "Optimal_Temp_C",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Base_Price_Per_Ton_USD",
+            "dataType": "double",
+            "lineageTag": "65d57790-73a1-4a3d-a09e-b288b1ee4a75",
+            "sourceColumn": "Base_Price_Per_Ton_USD",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Target_Yield_Ton_Ha",
+            "dataType": "double",
+            "lineageTag": "95e5de00-385d-414c-8542-dc2472b9ef4d",
+            "sourceColumn": "Target_Yield_Ton_Ha",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "8739877a-60bc-4404-a6e8-d05f639af65f",
+        "partitions": [
+          {
+            "name": "dim_crops",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\\\Users\\\\mdsoh\\\\.gemini\\\\antigravity\\\\scratch\\\\crop-production-planning\\\\data\\\\dim_crops.csv\"),[Delimiter=\",\", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Crop_ID\", type text}, {\"Crop_Name\", type text}, {\"Category\", type text}, {\"Growth_Duration_Days\", Int64.Type}, {\"Water_Requirement_mm\", Int64.Type}, {\"Optimal_Temp_C\", type number}, {\"Base_Price_Per_Ton_USD\", type number}, {\"Target_Yield_Ton_Ha\", type number}})",
+                "in",
+                "    #\"Changed Type\""
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_regions",
+        "columns": [
+          {
+            "name": "Region_ID",
+            "dataType": "string",
+            "lineageTag": "66f215f1-af62-4def-83dc-8b793eed8955",
+            "sourceColumn": "Region_ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Region_Name",
+            "dataType": "string",
+            "lineageTag": "31cbf549-a01b-409a-b05a-54a5038de194",
+            "sourceColumn": "Region_Name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Climate_Zone",
+            "dataType": "string",
+            "lineageTag": "7ee637d2-1b05-476b-a07a-cd8de5636cad",
+            "sourceColumn": "Climate_Zone",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Soil_Type",
+            "dataType": "string",
+            "lineageTag": "641eb6a3-b3e3-42e5-9965-9d3a5515d498",
+            "sourceColumn": "Soil_Type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total_Arable_Ha",
+            "dataType": "int64",
+            "lineageTag": "01ac09f5-7f37-455c-b4c7-c3b4c46e9125",
+            "sourceColumn": "Total_Arable_Ha",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Irrigation_Coverage_Pct",
+            "dataType": "double",
+            "lineageTag": "f09e6845-d85c-4332-b64e-042d320e4df9",
+            "sourceColumn": "Irrigation_Coverage_Pct",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "279b7599-a92b-429d-9f23-6ba41b5b4606",
+        "partitions": [
+          {
+            "name": "dim_regions",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\\\Users\\\\mdsoh\\\\.gemini\\\\antigravity\\\\scratch\\\\crop-production-planning\\\\data\\\\dim_regions.csv\"),[Delimiter=\",\", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Region_ID\", type text}, {\"Region_Name\", type text}, {\"Climate_Zone\", type text}, {\"Soil_Type\", type text}, {\"Total_Arable_Ha\", Int64.Type}, {\"Irrigation_Coverage_Pct\", type number}})",
+                "in",
+                "    #\"Changed Type\""
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_seasons",
+        "columns": [
+          {
+            "name": "Season_ID",
+            "dataType": "string",
+            "lineageTag": "605661ba-1e62-4106-b73a-5c90c139fe4b",
+            "sourceColumn": "Season_ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Season_Name",
+            "dataType": "string",
+            "lineageTag": "d096c410-86b0-448f-bb45-b2dc9dcbd3c1",
+            "sourceColumn": "Season_Name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Start_Month",
+            "dataType": "string",
+            "lineageTag": "51a680cb-13ff-411f-b933-286f776a6b79",
+            "sourceColumn": "Start_Month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "End_Month",
+            "dataType": "string",
+            "lineageTag": "45f87d33-7c02-4a7d-847a-5d95e0fd8391",
+            "sourceColumn": "End_Month",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "43280452-3318-46e6-bcda-48ef33b0d538",
+        "partitions": [
+          {
+            "name": "dim_seasons",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\\\Users\\\\mdsoh\\\\.gemini\\\\antigravity\\\\scratch\\\\crop-production-planning\\\\data\\\\dim_seasons.csv\"),[Delimiter=\",\", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Season_ID\", type text}, {\"Season_Name\", type text}, {\"Start_Month\", type text}, {\"End_Month\", type text}})",
+                "in",
+                "    #\"Changed Type\""
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_crop_production",
+        "columns": [
+          {
+            "name": "Plan_ID",
+            "dataType": "string",
+            "lineageTag": "9b95be9d-1bab-48f9-ab8e-f321d75e65c3",
+            "sourceColumn": "Plan_ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "lineageTag": "fafa064f-3afc-4e28-8469-b134d41280d3",
+            "sourceColumn": "Year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Season_ID",
+            "dataType": "string",
+            "lineageTag": "087d0152-714b-4d89-90dc-1d86d821fb79",
+            "sourceColumn": "Season_ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Region_ID",
+            "dataType": "string",
+            "lineageTag": "fd788761-7d97-4a41-9b59-45c850b2842b",
+            "sourceColumn": "Region_ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Crop_ID",
+            "dataType": "string",
+            "lineageTag": "3c9263a7-d770-4bb4-a453-97fd057ff76d",
+            "sourceColumn": "Crop_ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Planned_Area_Ha",
+            "dataType": "double",
+            "lineageTag": "490683b1-24b1-48d6-a1ff-d29f0f10505d",
+            "sourceColumn": "Planned_Area_Ha",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Actual_Area_Ha",
+            "dataType": "double",
+            "lineageTag": "d6031e53-4dcd-4118-bad0-3cd30a158495",
+            "sourceColumn": "Actual_Area_Ha",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Planned_Yield_Ton_Ha",
+            "dataType": "double",
+            "lineageTag": "0f4583f3-93ff-4bcd-8f37-667e4ca37172",
+            "sourceColumn": "Planned_Yield_Ton_Ha",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Actual_Yield_Ton_Ha",
+            "dataType": "double",
+            "lineageTag": "2485ce5d-5cf0-431c-8a2b-31aaf49fa223",
+            "sourceColumn": "Actual_Yield_Ton_Ha",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Planned_Production_Tons",
+            "dataType": "double",
+            "lineageTag": "677c0e33-30aa-4fa9-98c8-fcc9c3a81751",
+            "sourceColumn": "Planned_Production_Tons",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Actual_Production_Tons",
+            "dataType": "double",
+            "lineageTag": "c6551c39-57bf-4923-8596-b3cf727d63f2",
+            "sourceColumn": "Actual_Production_Tons",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Seed_Cost_USD",
+            "dataType": "double",
+            "lineageTag": "eadb92b7-4110-4915-be9c-75a11fc3884d",
+            "sourceColumn": "Seed_Cost_USD",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Fertilizer_Cost_USD",
+            "dataType": "double",
+            "lineageTag": "6376db33-4bbf-47c3-bfbf-f3d797eba105",
+            "sourceColumn": "Fertilizer_Cost_USD",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Irrigation_Cost_USD",
+            "dataType": "double",
+            "lineageTag": "64051c31-ee04-486f-9a26-91efe46dccd6",
+            "sourceColumn": "Irrigation_Cost_USD",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Labor_Cost_USD",
+            "dataType": "double",
+            "lineageTag": "25e9738e-59dd-4c76-b617-c53c0230cf20",
+            "sourceColumn": "Labor_Cost_USD",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Total_Input_Cost_USD",
+            "dataType": "double",
+            "lineageTag": "d7cbe97d-992f-48f5-853a-1e00b6f9db15",
+            "sourceColumn": "Total_Input_Cost_USD",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Water_Used_Cubic_M",
+            "dataType": "double",
+            "lineageTag": "d75bdecd-175e-45d7-90fa-9c92018f4286",
+            "sourceColumn": "Water_Used_Cubic_M",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Rainfall_mm",
+            "dataType": "double",
+            "lineageTag": "04149fc2-8134-4821-8bc5-994da57248c9",
+            "sourceColumn": "Rainfall_mm",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Avg_Temp_C",
+            "dataType": "double",
+            "lineageTag": "f3748541-1050-4d4e-93ba-31c13ace7cf8",
+            "sourceColumn": "Avg_Temp_C",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Market_Price_USD_Ton",
+            "dataType": "double",
+            "lineageTag": "2a9353a2-af5c-4e38-84a8-b7161e055aaf",
+            "sourceColumn": "Market_Price_USD_Ton",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Revenue_USD",
+            "dataType": "double",
+            "lineageTag": "a725493f-2415-4a13-9ff2-ec9ebeac6c4a",
+            "sourceColumn": "Revenue_USD",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Net_Profit_USD",
+            "dataType": "double",
+            "lineageTag": "ad1ef09c-4f51-4e8a-b3ea-d7b4e9f2e009",
+            "sourceColumn": "Net_Profit_USD",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Plan_Status",
+            "dataType": "string",
+            "lineageTag": "f5cc28e7-5b87-4ea6-a952-d759e8a896f6",
+            "sourceColumn": "Plan_Status",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "70190973-b60f-41ed-9d5f-e967f2164b5b",
+        "measures": [
+          {
+            "name": "Total Planned Area (Ha)",
+            "expression": "SUM(fact_crop_production[Planned_Area_Ha])",
+            "formatString": "#,0",
+            "lineageTag": "995e357f-eb64-4988-8de3-f4e94721d751"
+          },
+          {
+            "name": "Total Actual Area (Ha)",
+            "expression": "SUM(fact_crop_production[Actual_Area_Ha])",
+            "formatString": "#,0",
+            "lineageTag": "5bfdc03d-2950-4304-8e4b-d7b78497f030"
+          },
+          {
+            "name": "Area Variance (Ha)",
+            "expression": "[Total Actual Area (Ha)] - [Total Planned Area (Ha)]",
+            "formatString": "+#,0;-#,0;0",
+            "lineageTag": "7bc03b37-96b6-4c05-a63b-5c8b836ef25e"
+          },
+          {
+            "name": "Total Planned Production (Tons)",
+            "expression": "SUM(fact_crop_production[Planned_Production_Tons])",
+            "formatString": "#,0",
+            "lineageTag": "386975db-db16-440f-9f16-aa57e12b875a"
+          },
+          {
+            "name": "Total Actual Production (Tons)",
+            "expression": "SUM(fact_crop_production[Actual_Production_Tons])",
+            "formatString": "#,0",
+            "lineageTag": "dfee37ed-f211-4343-931d-68adbed3e951"
+          },
+          {
+            "name": "Production Achievement %",
+            "expression": "DIVIDE([Total Actual Production (Tons)], [Total Planned Production (Tons)], 0)",
+            "formatString": "0.0%",
+            "lineageTag": "ce1ea395-741b-4993-93b7-ae288dcf3016"
+          },
+          {
+            "name": "Avg Actual Yield (Ton/Ha)",
+            "expression": "DIVIDE([Total Actual Production (Tons)], [Total Actual Area (Ha)], 0)",
+            "formatString": "0.00",
+            "lineageTag": "3b7e49ab-de4f-44c4-9037-17682fc54a94"
+          },
+          {
+            "name": "Avg Planned Yield (Ton/Ha)",
+            "expression": "DIVIDE([Total Planned Production (Tons)], [Total Planned Area (Ha)], 0)",
+            "formatString": "0.00",
+            "lineageTag": "8b2afc16-0c4d-4f08-939b-056501166c31"
+          },
+          {
+            "name": "Yield Gap (Ton/Ha)",
+            "expression": "[Avg Actual Yield (Ton/Ha)] - [Avg Planned Yield (Ton/Ha)]",
+            "formatString": "+0.00;-0.00;0.00",
+            "lineageTag": "6f49c117-4b1c-4c98-b929-9302ed728ca2"
+          },
+          {
+            "name": "Total Input Cost ($)",
+            "expression": "SUM(fact_crop_production[Total_Input_Cost_USD])",
+            "formatString": "$#,0",
+            "lineageTag": "fa718f22-a710-4a45-8338-52db3df4487c"
+          },
+          {
+            "name": "Total Revenue ($)",
+            "expression": "SUM(fact_crop_production[Revenue_USD])",
+            "formatString": "$#,0",
+            "lineageTag": "f9abe613-98f9-4816-ba9c-bafd693d1111"
+          },
+          {
+            "name": "Net Profit ($)",
+            "expression": "SUM(fact_crop_production[Net_Profit_USD])",
+            "formatString": "$#,0",
+            "lineageTag": "4464f25c-4c42-44a6-ac0e-ddbd175c81e2"
+          },
+          {
+            "name": "Profit Margin %",
+            "expression": "DIVIDE([Net Profit ($)], [Total Revenue ($)], 0)",
+            "formatString": "0.0%",
+            "lineageTag": "fcb00e5b-f91c-4763-a86f-615e8b0d31cb"
+          },
+          {
+            "name": "ROI %",
+            "expression": "DIVIDE([Net Profit ($)], [Total Input Cost ($)], 0)",
+            "formatString": "0.0%",
+            "lineageTag": "45fd2d65-f87d-43e7-a4a1-62ec5c88c132"
+          },
+          {
+            "name": "Water Productivity (Ton/1000m3)",
+            "expression": "DIVIDE([Total Actual Production (Tons)] * 1000, SUM(fact_crop_production[Water_Used_Cubic_M]), 0)",
+            "formatString": "0.00",
+            "lineageTag": "2a048c7c-b317-491e-98e4-15599b8918ca"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_crop_production",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\\\Users\\\\mdsoh\\\\.gemini\\\\antigravity\\\\scratch\\\\crop-production-planning\\\\data\\\\fact_crop_production.csv\"),[Delimiter=\",\", Columns=23, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Plan_ID\", type text}, {\"Year\", Int64.Type}, {\"Season_ID\", type text}, {\"Region_ID\", type text}, {\"Crop_ID\", type text}, {\"Planned_Area_Ha\", type number}, {\"Actual_Area_Ha\", type number}, {\"Planned_Yield_Ton_Ha\", type number}, {\"Actual_Yield_Ton_Ha\", type number}, {\"Planned_Production_Tons\", type number}, {\"Actual_Production_Tons\", type number}, {\"Seed_Cost_USD\", type number}, {\"Fertilizer_Cost_USD\", type number}, {\"Irrigation_Cost_USD\", type number}, {\"Labor_Cost_USD\", type number}, {\"Total_Input_Cost_USD\", type number}, {\"Water_Used_Cubic_M\", type number}, {\"Rainfall_mm\", type number}, {\"Avg_Temp_C\", type number}, {\"Market_Price_USD_Ton\", type number}, {\"Revenue_USD\", type number}, {\"Net_Profit_USD\", type number}, {\"Plan_Status\", type text}})",
+                "in",
+                "    #\"Changed Type\""
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

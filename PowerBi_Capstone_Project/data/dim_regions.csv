@@ -1,0 +1,6 @@
+Region_ID,Region_Name,Climate_Zone,Soil_Type,Total_Arable_Ha,Irrigation_Coverage_Pct
+R01,North Plains,Temperate-Subtropical,Alluvial Loam,185000,82.0
+R02,Central Plateau,Semi-Arid,Black Vertisol,210000,58.0
+R03,Eastern Delta,Humid Subtropical,Clay Loam,160000,76.0
+R04,Western Drylands,Arid-Semi-Arid,Sandy Loam,140000,44.0
+R05,Southern Valley,Tropical Wet-Dry,Red Laterite,175000,71.0
